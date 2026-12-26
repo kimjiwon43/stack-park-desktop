@@ -1,0 +1,12 @@
+    <script>var STOVE_TITLE = 'body.title-open';</script>
+    <script src="./stove.js?v=1"></script>
+    <style>
+      /* 스토브 웹플레이어는 위쪽 64px 에 자체 버튼을 띄운다. 게임 화면은 그대로 채우고 버튼·글자만 그 아래로 내린다 */
+      html:root{--safe-top:64px}
+      html #title{padding-top:calc(64px + 2vh)}
+      #askStats{position:fixed;z-index:50;left:10px;bottom:10px;width:max-content;max-width:min(320px,calc(50vw - 130px));box-sizing:border-box;padding:8px 14px;border:2px solid #7fe3ff;border-radius:14px;background:#141a33f2;color:#fff;font:600 13px/1.45 system-ui,sans-serif;text-align:center;text-wrap:balance}
+      @media(orientation:portrait){#askStats{left:12px;right:12px;width:auto;max-width:none}html body.title-open:has(#askStats:not([hidden])) #title{padding-bottom:130px}}
+      #askStats[hidden]{display:none}
+      #askStats:lang(ko){word-break:keep-all}
+      #askStats button{margin:6px 3px 0;padding:5px 12px;border:1.5px solid #7fe3ff;border-radius:99px;background:#26305c;color:inherit;font:inherit;cursor:pointer}
+    </style>
