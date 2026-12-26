@@ -1,4 +1,8 @@
-    <script>var STOVE_TITLE = 'body.title-open';</script>
+    <script>
+      var STOVE_TITLE = 'body.title-open';
+      /* 이 빌드는 컴퓨터 조작으로 고정돼 있다. 스토브에서는 휴대폰으로도 열리므로 터치 기기면 터치 조작을 켠다 */
+      if (matchMedia('(hover: none) and (pointer: coarse)').matches && !/[?&]touch=/.test(location.search)) history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'touch=1' + location.hash);
+    </script>
     <script src="./stove.js?v=1"></script>
     <style>
       /* 스토브 웹플레이어는 위쪽 64px 에 자체 버튼을 띄운다. 게임 화면은 그대로 채우고 버튼·글자만 그 아래로 내린다 */
